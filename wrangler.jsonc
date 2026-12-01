@@ -1,0 +1,6 @@
+{
+  "name": "vip-report",
+  "compatibility_date": "2026-09-13",
+  "assets": { "directory": "./report" },
+  "routes": [{ "pattern": "vipreport.stepstrel.com", "custom_domain": true }]
+}

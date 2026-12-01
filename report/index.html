@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly VIP Client Report: Sample</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --ink:#1a1d23; --muted:#5f6672; --line:#e6e8ec; --accent:#00897B; --market:#D97706; --bg:#fff; --soft:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#eef0f3; color:var(--ink); font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; }
+  .page { max-width:210mm; margin:24px auto; background:var(--bg); padding:14mm 13mm; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  header { border-bottom:2px solid var(--accent); padding-bottom:8px; margin-bottom:12px; }
+  h1 { font-size:20px; margin:0; letter-spacing:-.01em; }
+  .sub { color:var(--muted); margin-top:2px; }
+  .disclaimer { font-size:10.5px; color:var(--muted); margin-top:6px; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:14px 0 6px; font-weight:600; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .kpi { background:var(--soft); border-radius:6px; padding:8px 10px; }
+  .kpi .label { font-size:11px; color:var(--muted); }
+  .kpi .value { font-size:20px; font-weight:650; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .kpi .delta { font-size:11px; color:var(--muted); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .chart { position:relative; height:170px; }
+  .legend { display:flex; gap:14px; font-size:11px; color:var(--muted); margin-bottom:2px; }
+  .legend i { display:inline-block; width:14px; height:2px; vertical-align:middle; margin-right:5px; }
+  table { width:100%; border-collapse:collapse; font-size:11.5px; font-variant-numeric:tabular-nums; }
+  th { text-align:left; font-weight:600; color:var(--muted); border-bottom:1px solid var(--line); padding:4px 6px; font-size:10.5px; }
+  td { border-bottom:1px solid var(--line); padding:4px 6px; }
+  td.num, th.num { text-align:right; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:10px; font-size:10.5px; background:var(--soft); white-space:nowrap; }
+  .tag.escalate { background:#fde8e8; color:#9b1c1c; }
+  .tag.shift { background:#e0f2f0; color:#00695c; }
+  .tag.error { background:#eceef1; color:#4b5260; }
+  .funnel .row { display:grid; grid-template-columns:150px 1fr 70px; align-items:center; gap:8px; margin:4px 0; font-size:11.5px; }
+  .funnel .bar { height:14px; background:var(--accent); border-radius:0 4px 4px 0; }
+  .funnel .bar.never { background:#b9bec7; }
+  .funnel .n { text-align:right; font-variant-numeric:tabular-nums; }
+  .note { background:var(--soft); border-left:3px solid #b9bec7; padding:6px 10px; font-size:11.5px; }
+  ol.recs { margin:0; padding-left:18px; }
+  ol.recs li { margin:3px 0; }
+  footer a { color:var(--accent); }
+  footer { margin-top:12px; font-size:10px; color:var(--muted); border-top:1px solid var(--line); padding-top:6px; display:flex; justify-content:space-between; }
+  @media (max-width:700px) { .kpis { grid-template-columns:1fr 1fr; } .grid2 { grid-template-columns:1fr; } .page { padding:16px; margin:0; } }
+  @page { size:A4; margin:0; }
+  @media print {
+    body { background:#fff; }
+    .page { margin:0; box-shadow:none; max-width:none; width:210mm; padding:8mm 10mm; zoom:0.86; width:244mm; }
+    h2 { margin:9px 0 4px; }
+    td { padding:3px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Weekly VIP Client Report: Sample</h1>
+    <div class="sub" id="range"></div>
+    <div class="disclaimer">Client-level data is synthetic and generated for demonstration. Market data is real (Binance public API). Independent project, not affiliated with Binance.</div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid2">
+    <section>
+      <h2>VIP vs market volume (week 1 = 100)</h2>
+      <div class="legend"><span><i style="background:var(--accent)"></i>VIP clients</span><span><i style="background:var(--market)"></i>Market (5 majors, spot)</span></div>
+      <div class="chart"><canvas id="volChart" aria-label="VIP versus market volume index, 26 weeks"></canvas></div>
+    </section>
+    <section>
+      <h2>Top-10 client share of weekly volume</h2>
+      <div class="legend"><span>&nbsp;</span></div>
+      <div class="chart"><canvas id="concChart" aria-label="Top-10 concentration, 26 weeks"></canvas></div>
+    </section>
+  </div>
+
+  <h2>Flagged movers: last week vs prior 4-week average</h2>
+  <table id="movers"></table>
+
+  <div class="grid2">
+    <section>
+      <h2>Reactivation shortlist (top 10 dormant)</h2>
+      <table id="react"></table>
+    </section>
+    <section>
+      <h2>Activation funnel (clients onboarded in period)</h2>
+      <div class="funnel" id="funnel"></div>
+      <h2>Data quality</h2>
+      <div class="note" id="dq"></div>
+    </section>
+  </div>
+
+  <h2>Recommendations</h2>
+  <ol class="recs" id="recs"></ol>
+
+  <footer><span>Built with SQL (Postgres / Supabase) · Chart.js · <a href="https://github.com/StepStrel/vip-report">Source code &amp; SQL</a> · <a href="report.pdf">Download PDF</a></span><span id="period"></span></footer>
+</div>
+
+<script>
+const fmtUsd = v => v >= 1e9 ? `$${(v/1e9).toFixed(2)}B` : v >= 1e6 ? `$${(v/1e6).toFixed(1)}M` : `$${Math.round(v/1e3)}K`;
+const fmtPct = v => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;
+const fmtDate = s => new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric", timeZone:"UTC" });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+fetch("data.json").then(r => r.json()).then(render).catch(e => {
+  document.getElementById("range").textContent = "Could not load data.json: " + e.message;
+});
+
+function render(d) {
+  const k = d.kpis;
+  document.getElementById("range").textContent = `Week of ${fmtDate(d.meta.week_start)} – ${fmtDate(d.meta.week_end)}`;
+  document.getElementById("period").textContent = `Period: ${fmtDate(d.meta.period_start)} – ${fmtDate(d.meta.week_end)} (26 weeks)`;
+
+  // KPI tiles
+  const tiles = [
+    ["Total VIP volume", fmtUsd(k.vip_volume), `${fmtPct(k.vip_wow_pct)} week over week`],
+    ["Market volume", fmtPct(k.market_wow_pct), `week over week · ${fmtPct(k.market_vs_4wk_pct)} vs 4-wk avg`],
+    ["Top-10 concentration", `${k.top10_share_pct.toFixed(1)}%`, "share of VIP volume"],
+    ["Active VIP clients", k.active_clients, "traded this week"],
+  ];
+  document.getElementById("kpis").innerHTML = tiles.map(([l, v, s]) =>
+    `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="delta">${s}</div></div>`).join("");
+
+  // Charts
+  const labels = d.weekly.map(w => fmtDate(w.week_start).replace(/ \d{4}$/, ""));
+  const axis = { grid:{ color:"#f0f1f3" }, border:{ display:false }, ticks:{ color:"#5f6672", font:{ size:10 } } };
+  const base = {
+    responsive:true, maintainAspectRatio:false, animation:false,
+    interaction:{ mode:"index", intersect:false },
+    plugins:{ legend:{ display:false } },
+    scales:{ x:{ ...axis, grid:{ display:false }, ticks:{ ...axis.ticks, maxTicksLimit:7, maxRotation:0 } }, y:axis },
+    elements:{ line:{ borderWidth:2, tension:0.25 }, point:{ radius:0, hoverRadius:4, hitRadius:10 } },
+  };
+  new Chart(document.getElementById("volChart"), {
+    type:"line",
+    data:{ labels, datasets:[
+      { label:"VIP clients", data:d.weekly.map(w => w.vip_index), borderColor:"#00897B", backgroundColor:"#00897B" },
+      { label:"Market", data:d.weekly.map(w => w.market_index), borderColor:"#D97706", backgroundColor:"#D97706", borderDash:[5,3] },
+    ]},
+    options:{ ...base, plugins:{ ...base.plugins, tooltip:{ callbacks:{ label:c => `${c.dataset.label}: ${c.parsed.y.toFixed(0)}` } } } },
+  });
+  new Chart(document.getElementById("concChart"), {
+    type:"line",
+    data:{ labels, datasets:[{ label:"Top-10 share", data:d.weekly.map(w => w.top10_share_pct), borderColor:"#00897B", backgroundColor:"#00897B" }] },
+    options:{ ...base,
+      scales:{ ...base.scales, y:{ ...axis, suggestedMin:30, suggestedMax:60, ticks:{ ...axis.ticks, callback:v => v + "%" } } },
+      plugins:{ ...base.plugins, tooltip:{ callbacks:{ label:c => `Top-10 share: ${c.parsed.y.toFixed(1)}%` } } } },
+  });
+
+  // Movers table
+  const tagClass = r => r.startsWith("real decline") ? "escalate" : r.startsWith("product") ? "shift" : r.startsWith("data") ? "error" : "";
+  const order = r => ["real decline", "product", "data", "real increase"].findIndex(p => r.startsWith(p));
+  const movers = [...d.movers].sort((a, b) => order(a.reason) - order(b.reason));
+  document.getElementById("movers").innerHTML =
+    `<tr><th>Client</th><th>Type</th><th>AM</th><th class="num">Change vs 4-wk avg</th><th class="num">Market-adjusted</th><th class="num">Spot, market-adj.</th><th>Reason</th></tr>` +
+    movers.map(m => `<tr><td>${esc(m.client_id)}</td><td>${esc(m.client_type.replace("_", " "))}</td><td>${esc(m.account_manager)}</td>
+      <td class="num">${fmtPct(m.change_pct)}</td><td class="num">${fmtPct(m.market_adj_change_pct)}</td><td class="num">${fmtPct(m.spot_adj_change_pct)}</td>
+      <td><span class="tag ${tagClass(m.reason)}">${esc(m.reason)}</span></td></tr>`).join("");
+
+  // Reactivation
+  document.getElementById("react").innerHTML =
+    `<tr><th>Client</th><th>AM</th><th class="num">Past avg / day</th><th class="num">Days dormant</th></tr>` +
+    d.reactivation.slice(0, 10).map(r => `<tr><td>${esc(r.client_id)}</td><td>${esc(r.account_manager)}</td>
+      <td class="num">${fmtUsd(r.past_avg_daily_volume)}</td><td class="num">${r.days_dormant}</td></tr>`).join("");
+
+  // Funnel
+  const a = d.activation, max = a.new_clients;
+  const steps = [["New clients", a.new_clients, ""], ["Traded within 7 days", a.within_7d, ""], ["Traded within 30 days", a.within_30d, ""], ["Never traded", a.never, "never"]];
+  document.getElementById("funnel").innerHTML = steps.map(([l, n, c]) =>
+    `<div class="row"><span>${l}</span><div class="bar ${c}" style="width:${(n / max * 100).toFixed(1)}%"></div><span class="n">${n} · ${Math.round(n / max * 100)}%</span></div>`).join("") +
+    `<div style="font-size:11px;color:var(--muted);margin-top:4px">Median days to first trade (traders only): ${a.median_days_to_first_trade}</div>`;
+
+  // Data quality note
+  const q = d.data_quality;
+  const dupTxt = q.duplicate_rows ? `${q.duplicate_rows} duplicated rows (one day for ${q.duplicate_clients.join(", ")} loaded 5 times, a fake spike)` : "no duplicates";
+  document.getElementById("dq").textContent =
+    `Found ${dupTxt}, ${q.null_rows} null and ${q.negative_rows} negative volume rows; ${q.missing_market_days} missing market days. ` +
+    `Bad rows were removed before every metric; affected clients are excluded from the reactivation list.`;
+
+  // Recommendations (generated from the data)
+  const recs = [];
+  const declines = d.movers.filter(m => m.reason.startsWith("real decline"));
+  declines.forEach(m => recs.push(`Escalate ${m.client_id} to ${m.account_manager}: ${fmtPct(m.market_adj_change_pct)} vs its 4-week average after adjusting for the market, with no product shift.`));
+  const shifts = d.movers.filter(m => m.reason.startsWith("product"));
+  if (shifts.length) recs.push(`Do not escalate ${shifts.map(m => m.client_id).join(", ")}: spot fell but the volume moved to futures, so total volume is stable.`);
+  const top = d.reactivation[0];
+  if (top && recs.length < 3) recs.push(`Start reactivation with ${top.client_id} (${top.account_manager}, ${fmtUsd(top.past_avg_daily_volume)}/day before going quiet ${top.days_dormant} days ago), then work down the shortlist.`);
+  if (recs.length < 3) recs.push(`${Math.round(a.never / a.new_clients * 100)}% of new clients never traded: add a day-3 onboarding call for clients with no first trade.`);
+  document.getElementById("recs").innerHTML = recs.slice(0, 3).map(r => `<li>${esc(r)}</li>`).join("");
+}
+</script>
+</body>
+</html>

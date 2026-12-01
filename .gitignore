@@ -1,0 +1,7 @@
+.env
+.answer_key/
+__pycache__/
+.DS_Store
+.wrangler/
+data/out/
+.env.example

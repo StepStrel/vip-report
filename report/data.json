@@ -1,0 +1,704 @@
+{
+  "meta": {
+    "period_start": "2026-06-01",
+    "week_start": "2026-11-23",
+    "week_end": "2026-11-29"
+  },
+  "kpis": {
+    "vip_volume": 8328892481.06,
+    "vip_wow_pct": -26.0,
+    "market_wow_pct": -26.7,
+    "market_vs_4wk_pct": -14.8,
+    "top10_share_pct": 47.6,
+    "active_clients": 236
+  },
+  "weekly": [
+    {
+      "week_start": "2026-06-01",
+      "vip_volume": 14663574459.5,
+      "vip_wow_pct": null,
+      "active_clients": 241,
+      "market_volume": 27492403712.05,
+      "market_wow_pct": null,
+      "top10_share_pct": 40.3,
+      "vip_index": 100.0,
+      "market_index": 100.0
+    },
+    {
+      "week_start": "2026-06-08",
+      "vip_volume": 7203055429.04,
+      "vip_wow_pct": -50.9,
+      "active_clients": 242,
+      "market_volume": 12993669730.15,
+      "market_wow_pct": -52.7,
+      "top10_share_pct": 42.7,
+      "vip_index": 49.1,
+      "market_index": 47.3
+    },
+    {
+      "week_start": "2026-06-15",
+      "vip_volume": 6740283034.28,
+      "vip_wow_pct": -6.4,
+      "active_clients": 243,
+      "market_volume": 12411732645.06,
+      "market_wow_pct": -4.5,
+      "top10_share_pct": 41.5,
+      "vip_index": 46.0,
+      "market_index": 45.1
+    },
+    {
+      "week_start": "2026-06-22",
+      "vip_volume": 8301394503.08,
+      "vip_wow_pct": 23.2,
+      "active_clients": 246,
+      "market_volume": 14549186404.34,
+      "market_wow_pct": 17.2,
+      "top10_share_pct": 42.8,
+      "vip_index": 56.6,
+      "market_index": 52.9
+    },
+    {
+      "week_start": "2026-06-29",
+      "vip_volume": 7091214842.8,
+      "vip_wow_pct": -14.6,
+      "active_clients": 247,
+      "market_volume": 13168854438.4,
+      "market_wow_pct": -9.5,
+      "top10_share_pct": 41.8,
+      "vip_index": 48.4,
+      "market_index": 47.9
+    },
+    {
+      "week_start": "2026-07-06",
+      "vip_volume": 6393892618.48,
+      "vip_wow_pct": -9.8,
+      "active_clients": 248,
+      "market_volume": 11667346271.49,
+      "market_wow_pct": -11.4,
+      "top10_share_pct": 41.7,
+      "vip_index": 43.6,
+      "market_index": 42.4
+    },
+    {
+      "week_start": "2026-07-13",
+      "vip_volume": 7550999073.46,
+      "vip_wow_pct": 18.1,
+      "active_clients": 244,
+      "market_volume": 12069766564.78,
+      "market_wow_pct": 3.4,
+      "top10_share_pct": 45.9,
+      "vip_index": 51.5,
+      "market_index": 43.9
+    },
+    {
+      "week_start": "2026-07-20",
+      "vip_volume": 6650005449.54,
+      "vip_wow_pct": -11.9,
+      "active_clients": 238,
+      "market_volume": 11226231202.89,
+      "market_wow_pct": -7.0,
+      "top10_share_pct": 44.9,
+      "vip_index": 45.4,
+      "market_index": 40.8
+    },
+    {
+      "week_start": "2026-07-27",
+      "vip_volume": 6559668539.31,
+      "vip_wow_pct": -1.4,
+      "active_clients": 237,
+      "market_volume": 10830544370.38,
+      "market_wow_pct": -3.5,
+      "top10_share_pct": 45.5,
+      "vip_index": 44.7,
+      "market_index": 39.4
+    },
+    {
+      "week_start": "2026-08-03",
+      "vip_volume": 5244881349.06,
+      "vip_wow_pct": -20.0,
+      "active_clients": 235,
+      "market_volume": 8507065573.9,
+      "market_wow_pct": -21.5,
+      "top10_share_pct": 46.7,
+      "vip_index": 35.8,
+      "market_index": 30.9
+    },
+    {
+      "week_start": "2026-08-10",
+      "vip_volume": 4409944883.47,
+      "vip_wow_pct": -15.9,
+      "active_clients": 235,
+      "market_volume": 7752100869.13,
+      "market_wow_pct": -8.9,
+      "top10_share_pct": 44.8,
+      "vip_index": 30.1,
+      "market_index": 28.2
+    },
+    {
+      "week_start": "2026-08-17",
+      "vip_volume": 15005364377.1,
+      "vip_wow_pct": 240.3,
+      "active_clients": 232,
+      "market_volume": 25971481410.74,
+      "market_wow_pct": 235.0,
+      "top10_share_pct": 48.8,
+      "vip_index": 102.3,
+      "market_index": 94.5
+    },
+    {
+      "week_start": "2026-08-24",
+      "vip_volume": 11611448990.34,
+      "vip_wow_pct": -22.6,
+      "active_clients": 226,
+      "market_volume": 19722429066.15,
+      "market_wow_pct": -24.1,
+      "top10_share_pct": 47.2,
+      "vip_index": 79.2,
+      "market_index": 71.7
+    },
+    {
+      "week_start": "2026-08-31",
+      "vip_volume": 9358936025.69,
+      "vip_wow_pct": -19.4,
+      "active_clients": 224,
+      "market_volume": 16239059247.07,
+      "market_wow_pct": -17.7,
+      "top10_share_pct": 46.2,
+      "vip_index": 63.8,
+      "market_index": 59.1
+    },
+    {
+      "week_start": "2026-09-07",
+      "vip_volume": 9506962623.65,
+      "vip_wow_pct": 1.6,
+      "active_clients": 228,
+      "market_volume": 16049194225.33,
+      "market_wow_pct": -1.2,
+      "top10_share_pct": 48.1,
+      "vip_index": 64.8,
+      "market_index": 58.4
+    },
+    {
+      "week_start": "2026-09-14",
+      "vip_volume": 10586939042.3,
+      "vip_wow_pct": 11.4,
+      "active_clients": 232,
+      "market_volume": 18738644247.87,
+      "market_wow_pct": 16.8,
+      "top10_share_pct": 46.0,
+      "vip_index": 72.2,
+      "market_index": 68.2
+    },
+    {
+      "week_start": "2026-09-21",
+      "vip_volume": 12979451921.44,
+      "vip_wow_pct": 22.6,
+      "active_clients": 235,
+      "market_volume": 22426466800.25,
+      "market_wow_pct": 19.7,
+      "top10_share_pct": 44.8,
+      "vip_index": 88.5,
+      "market_index": 81.6
+    },
+    {
+      "week_start": "2026-09-28",
+      "vip_volume": 10550488596.06,
+      "vip_wow_pct": -18.7,
+      "active_clients": 236,
+      "market_volume": 17964823304.43,
+      "market_wow_pct": -19.9,
+      "top10_share_pct": 45.9,
+      "vip_index": 72.0,
+      "market_index": 65.3
+    },
+    {
+      "week_start": "2026-10-05",
+      "vip_volume": 9726853845.83,
+      "vip_wow_pct": -7.8,
+      "active_clients": 236,
+      "market_volume": 15970171796.46,
+      "market_wow_pct": -11.1,
+      "top10_share_pct": 46.6,
+      "vip_index": 66.3,
+      "market_index": 58.1
+    },
+    {
+      "week_start": "2026-10-12",
+      "vip_volume": 9544170876.95,
+      "vip_wow_pct": -1.9,
+      "active_clients": 236,
+      "market_volume": 15843912472.02,
+      "market_wow_pct": -0.8,
+      "top10_share_pct": 46.4,
+      "vip_index": 65.1,
+      "market_index": 57.6
+    },
+    {
+      "week_start": "2026-10-19",
+      "vip_volume": 8511366763.61,
+      "vip_wow_pct": -10.8,
+      "active_clients": 236,
+      "market_volume": 14024616339.33,
+      "market_wow_pct": -11.5,
+      "top10_share_pct": 48.4,
+      "vip_index": 58.0,
+      "market_index": 51.0
+    },
+    {
+      "week_start": "2026-10-26",
+      "vip_volume": 9339500832.3,
+      "vip_wow_pct": 9.7,
+      "active_clients": 236,
+      "market_volume": 14856327998.54,
+      "market_wow_pct": 5.9,
+      "top10_share_pct": 47.7,
+      "vip_index": 63.7,
+      "market_index": 54.0
+    },
+    {
+      "week_start": "2026-11-02",
+      "vip_volume": 8599684250.39,
+      "vip_wow_pct": -7.9,
+      "active_clients": 236,
+      "market_volume": 14255535377.02,
+      "market_wow_pct": -4.0,
+      "top10_share_pct": 47.6,
+      "vip_index": 58.6,
+      "market_index": 51.9
+    },
+    {
+      "week_start": "2026-11-09",
+      "vip_volume": 10236621498.21,
+      "vip_wow_pct": 19.0,
+      "active_clients": 236,
+      "market_volume": 18767062261.56,
+      "market_wow_pct": 31.6,
+      "top10_share_pct": 46.8,
+      "vip_index": 69.8,
+      "market_index": 68.3
+    },
+    {
+      "week_start": "2026-11-16",
+      "vip_volume": 11255988583.42,
+      "vip_wow_pct": 10.0,
+      "active_clients": 236,
+      "market_volume": 19597651084.13,
+      "market_wow_pct": 4.4,
+      "top10_share_pct": 47.5,
+      "vip_index": 76.8,
+      "market_index": 71.3
+    },
+    {
+      "week_start": "2026-11-23",
+      "vip_volume": 8328892481.06,
+      "vip_wow_pct": -26.0,
+      "active_clients": 236,
+      "market_volume": 14370453905.65,
+      "market_wow_pct": -26.7,
+      "top10_share_pct": 47.6,
+      "vip_index": 56.8,
+      "market_index": 52.3
+    }
+  ],
+  "movers": [
+    {
+      "client_id": "C0193",
+      "client_type": "individual_trader",
+      "account_manager": "AM-07",
+      "change_pct": -58.4,
+      "market_adj_change_pct": -51.2,
+      "spot_adj_change_pct": -51.2,
+      "market_change_pct": -14.8,
+      "reason": "real decline: escalate to AM"
+    },
+    {
+      "client_id": "C0228",
+      "client_type": "broker",
+      "account_manager": "AM-04",
+      "change_pct": -18.8,
+      "market_adj_change_pct": -4.6,
+      "spot_adj_change_pct": -80.9,
+      "market_change_pct": -14.8,
+      "reason": "product shift to futures"
+    },
+    {
+      "client_id": "C0197",
+      "client_type": "broker",
+      "account_manager": "AM-01",
+      "change_pct": -11.1,
+      "market_adj_change_pct": 4.4,
+      "spot_adj_change_pct": -79.1,
+      "market_change_pct": -14.8,
+      "reason": "product shift to futures"
+    },
+    {
+      "client_id": "C0026",
+      "client_type": "broker",
+      "account_manager": "AM-01",
+      "change_pct": -8.5,
+      "market_adj_change_pct": 7.4,
+      "spot_adj_change_pct": -78.5,
+      "market_change_pct": -14.8,
+      "reason": "product shift to futures"
+    },
+    {
+      "client_id": "C0016",
+      "client_type": "individual_trader",
+      "account_manager": "AM-01",
+      "change_pct": 19.5,
+      "market_adj_change_pct": 40.3,
+      "spot_adj_change_pct": 40.3,
+      "market_change_pct": -14.8,
+      "reason": "real increase"
+    },
+    {
+      "client_id": "C0124",
+      "client_type": "individual_trader",
+      "account_manager": "AM-03",
+      "change_pct": 36.1,
+      "market_adj_change_pct": 59.8,
+      "spot_adj_change_pct": 59.8,
+      "market_change_pct": -14.8,
+      "reason": "data error: excluded"
+    }
+  ],
+  "reactivation": [
+    {
+      "client_id": "C0030",
+      "client_type": "fund",
+      "account_manager": "AM-07",
+      "past_avg_daily_volume": 4346353.0,
+      "days_dormant": 103,
+      "score": 3797784.0
+    },
+    {
+      "client_id": "C0187",
+      "client_type": "individual_trader",
+      "account_manager": "AM-04",
+      "past_avg_daily_volume": 4197566.0,
+      "days_dormant": 125,
+      "score": 3022248.0
+    },
+    {
+      "client_id": "C0065",
+      "client_type": "fund",
+      "account_manager": "AM-08",
+      "past_avg_daily_volume": 4358828.0,
+      "days_dormant": 135,
+      "score": 2905885.0
+    },
+    {
+      "client_id": "C0078",
+      "client_type": "fund",
+      "account_manager": "AM-01",
+      "past_avg_daily_volume": 3330881.0,
+      "days_dormant": 105,
+      "score": 2855041.0
+    },
+    {
+      "client_id": "C0029",
+      "client_type": "individual_trader",
+      "account_manager": "AM-08",
+      "past_avg_daily_volume": 3363806.0,
+      "days_dormant": 113,
+      "score": 2679138.0
+    },
+    {
+      "client_id": "C0133",
+      "client_type": "fund",
+      "account_manager": "AM-06",
+      "past_avg_daily_volume": 4153805.0,
+      "days_dormant": 141,
+      "score": 2651365.0
+    },
+    {
+      "client_id": "C0033",
+      "client_type": "individual_trader",
+      "account_manager": "AM-03",
+      "past_avg_daily_volume": 3524218.0,
+      "days_dormant": 125,
+      "score": 2537437.0
+    },
+    {
+      "client_id": "C0171",
+      "client_type": "individual_trader",
+      "account_manager": "AM-06",
+      "past_avg_daily_volume": 3232206.0,
+      "days_dormant": 116,
+      "score": 2507746.0
+    },
+    {
+      "client_id": "C0226",
+      "client_type": "broker",
+      "account_manager": "AM-05",
+      "past_avg_daily_volume": 2344604.0,
+      "days_dormant": 93,
+      "score": 2268972.0
+    },
+    {
+      "client_id": "C0201",
+      "client_type": "market_maker",
+      "account_manager": "AM-05",
+      "past_avg_daily_volume": 2437442.0,
+      "days_dormant": 103,
+      "score": 2129804.0
+    },
+    {
+      "client_id": "C0031",
+      "client_type": "fund",
+      "account_manager": "AM-08",
+      "past_avg_daily_volume": 2738123.0,
+      "days_dormant": 132,
+      "score": 1866902.0
+    },
+    {
+      "client_id": "C0041",
+      "client_type": "individual_trader",
+      "account_manager": "AM-03",
+      "past_avg_daily_volume": 1986165.0,
+      "days_dormant": 99,
+      "score": 1805605.0
+    },
+    {
+      "client_id": "C0236",
+      "client_type": "market_maker",
+      "account_manager": "AM-04",
+      "past_avg_daily_volume": 2034930.0,
+      "days_dormant": 102,
+      "score": 1795526.0
+    },
+    {
+      "client_id": "C0239",
+      "client_type": "individual_trader",
+      "account_manager": "AM-06",
+      "past_avg_daily_volume": 2176816.0,
+      "days_dormant": 111,
+      "score": 1764986.0
+    },
+    {
+      "client_id": "C0188",
+      "client_type": "individual_trader",
+      "account_manager": "AM-02",
+      "past_avg_daily_volume": 2593492.0,
+      "days_dormant": 134,
+      "score": 1741898.0
+    },
+    {
+      "client_id": "C0046",
+      "client_type": "market_maker",
+      "account_manager": "AM-01",
+      "past_avg_daily_volume": 2085011.0,
+      "days_dormant": 113,
+      "score": 1660628.0
+    },
+    {
+      "client_id": "C0022",
+      "client_type": "individual_trader",
+      "account_manager": "AM-07",
+      "past_avg_daily_volume": 2029175.0,
+      "days_dormant": 114,
+      "score": 1601980.0
+    },
+    {
+      "client_id": "C0072",
+      "client_type": "individual_trader",
+      "account_manager": "AM-05",
+      "past_avg_daily_volume": 1744506.0,
+      "days_dormant": 112,
+      "score": 1401835.0
+    },
+    {
+      "client_id": "C0190",
+      "client_type": "individual_trader",
+      "account_manager": "AM-04",
+      "past_avg_daily_volume": 1719890.0,
+      "days_dormant": 139,
+      "score": 1113598.0
+    },
+    {
+      "client_id": "C0202",
+      "client_type": "broker",
+      "account_manager": "AM-03",
+      "past_avg_daily_volume": 1387250.0,
+      "days_dormant": 127,
+      "score": 983091.0
+    },
+    {
+      "client_id": "C0060",
+      "client_type": "individual_trader",
+      "account_manager": "AM-01",
+      "past_avg_daily_volume": 943125.0,
+      "days_dormant": 91,
+      "score": 932761.0
+    },
+    {
+      "client_id": "C0204",
+      "client_type": "individual_trader",
+      "account_manager": "AM-06",
+      "past_avg_daily_volume": 1373946.0,
+      "days_dormant": 137,
+      "score": 902592.0
+    },
+    {
+      "client_id": "C0103",
+      "client_type": "individual_trader",
+      "account_manager": "AM-06",
+      "past_avg_daily_volume": 1121345.0,
+      "days_dormant": 137,
+      "score": 736650.0
+    },
+    {
+      "client_id": "C0219",
+      "client_type": "broker",
+      "account_manager": "AM-07",
+      "past_avg_daily_volume": 1103392.0,
+      "days_dormant": 143,
+      "score": 694443.0
+    },
+    {
+      "client_id": "C0157",
+      "client_type": "individual_trader",
+      "account_manager": "AM-05",
+      "past_avg_daily_volume": 1037974.0,
+      "days_dormant": 137,
+      "score": 681881.0
+    },
+    {
+      "client_id": "C0123",
+      "client_type": "individual_trader",
+      "account_manager": "AM-03",
+      "past_avg_daily_volume": 977553.0,
+      "days_dormant": 131,
+      "score": 671601.0
+    },
+    {
+      "client_id": "C0234",
+      "client_type": "fund",
+      "account_manager": "AM-04",
+      "past_avg_daily_volume": 899400.0,
+      "days_dormant": 122,
+      "score": 663492.0
+    },
+    {
+      "client_id": "C0211",
+      "client_type": "fund",
+      "account_manager": "AM-07",
+      "past_avg_daily_volume": 876954.0,
+      "days_dormant": 125,
+      "score": 631407.0
+    },
+    {
+      "client_id": "C0142",
+      "client_type": "individual_trader",
+      "account_manager": "AM-02",
+      "past_avg_daily_volume": 696564.0,
+      "days_dormant": 100,
+      "score": 626908.0
+    },
+    {
+      "client_id": "C0083",
+      "client_type": "market_maker",
+      "account_manager": "AM-07",
+      "past_avg_daily_volume": 701454.0,
+      "days_dormant": 102,
+      "score": 618930.0
+    },
+    {
+      "client_id": "C0237",
+      "client_type": "individual_trader",
+      "account_manager": "AM-08",
+      "past_avg_daily_volume": 567098.0,
+      "days_dormant": 97,
+      "score": 526173.0
+    },
+    {
+      "client_id": "C0232",
+      "client_type": "individual_trader",
+      "account_manager": "AM-04",
+      "past_avg_daily_volume": 781313.0,
+      "days_dormant": 135,
+      "score": 520875.0
+    },
+    {
+      "client_id": "C0058",
+      "client_type": "fund",
+      "account_manager": "AM-07",
+      "past_avg_daily_volume": 796839.0,
+      "days_dormant": 141,
+      "score": 508621.0
+    },
+    {
+      "client_id": "C0050",
+      "client_type": "individual_trader",
+      "account_manager": "AM-03",
+      "past_avg_daily_volume": 595851.0,
+      "days_dormant": 106,
+      "score": 505911.0
+    },
+    {
+      "client_id": "C0049",
+      "client_type": "fund",
+      "account_manager": "AM-05",
+      "past_avg_daily_volume": 429011.0,
+      "days_dormant": 103,
+      "score": 374864.0
+    },
+    {
+      "client_id": "C0191",
+      "client_type": "broker",
+      "account_manager": "AM-05",
+      "past_avg_daily_volume": 458988.0,
+      "days_dormant": 124,
+      "score": 333136.0
+    },
+    {
+      "client_id": "C0119",
+      "client_type": "individual_trader",
+      "account_manager": "AM-04",
+      "past_avg_daily_volume": 402271.0,
+      "days_dormant": 150,
+      "score": 241363.0
+    },
+    {
+      "client_id": "C0080",
+      "client_type": "market_maker",
+      "account_manager": "AM-08",
+      "past_avg_daily_volume": 337004.0,
+      "days_dormant": 137,
+      "score": 221389.0
+    },
+    {
+      "client_id": "C0148",
+      "client_type": "individual_trader",
+      "account_manager": "AM-02",
+      "past_avg_daily_volume": 241939.0,
+      "days_dormant": 101,
+      "score": 215589.0
+    },
+    {
+      "client_id": "C0126",
+      "client_type": "individual_trader",
+      "account_manager": "AM-04",
+      "past_avg_daily_volume": 232404.0,
+      "days_dormant": 144,
+      "score": 145253.0
+    }
+  ],
+  "dormant_count": 40,
+  "activation": {
+    "new_clients": 60,
+    "within_7d": 21,
+    "within_30d": 36,
+    "never": 24,
+    "median_days_to_first_trade": 6.5
+  },
+  "data_quality": {
+    "duplicate_rows": 12.0,
+    "duplicate_clients": [
+      "C0124"
+    ],
+    "null_rows": 4,
+    "negative_rows": 3,
+    "missing_market_days": 0
+  }
+}
