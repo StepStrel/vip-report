@@ -59,6 +59,7 @@
     <div class="disclaimer">Client-level data is synthetic and generated for demonstration. Market data is real (Binance public API). Independent project, not affiliated with Binance.</div>
   </header>
 
+  <noscript><p class="note">This report draws its numbers and charts with JavaScript. Please enable it, or download the <a href="report.pdf">one-page PDF</a>.</p></noscript>
   <section class="kpis" id="kpis"></section>
 
   <div class="grid2">
@@ -113,7 +114,7 @@ function render(d) {
 
   // KPI tiles
   const tiles = [
-    ["Total VIP volume", fmtUsd(k.vip_volume), `${fmtPct(k.vip_wow_pct)} week over week`],
+    ["Total VIP volume", fmtUsd(k.vip_volume), `${fmtPct(k.vip_wow_pct)} WoW · ${(k.vip_volume / d.weekly[d.weekly.length - 1].market_volume * 100).toFixed(1)}% of market`],
     ["Market volume", fmtPct(k.market_wow_pct), `week over week · ${fmtPct(k.market_vs_4wk_pct)} vs 4-wk avg`],
     ["Top-10 concentration", `${k.top10_share_pct.toFixed(1)}%`, "share of VIP volume"],
     ["Active VIP clients", k.active_clients, "traded this week"],
