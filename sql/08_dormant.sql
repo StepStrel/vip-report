@@ -18,6 +18,6 @@ select h.client_id, c.client_type, c.account_manager,
 from history h
 join clients c using (client_id)
 where h.last_trade_date <= (select max(trade_date) from market_daily) - 90   -- quiet for 90+ days
-  and h.past_avg_daily_volume >= 100000;                                     -- was meaningful: $100K+/day
+  and h.past_avg_daily_volume >= 5000;                                       -- was meaningful: $5K+/day
 
 select * from dormant_clients order by past_avg_daily_volume desc;

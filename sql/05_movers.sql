@@ -31,11 +31,11 @@ totals as (
   select client_id, sum(last_week) as last_week, sum(avg_4wk) as avg_4wk
   from by_product
   group by 1
-  having sum(avg_4wk) >= 5000000                     -- only meaningful clients: $5M+ a week
+  having sum(avg_4wk) >= 250000                       -- only meaningful clients: $250K+ a week
 ),
 spot as (
   select client_id, last_week, avg_4wk from by_product
-  where product = 'spot' and avg_4wk >= 5000000
+  where product = 'spot' and avg_4wk >= 250000
 ),
 changes as (
   -- change = last / avg - 1

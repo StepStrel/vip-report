@@ -20,4 +20,4 @@ Hints, not answers:
 - Run 01 first; use clean rows (no duplicates / nulls / negatives) for 02–04 and 07–09.
 - 05 needs **two** checks: total volume, and volume per product. A client can be flat in total but −80% in spot.
 - Market-adjusted change = `(1 + client change) / (1 + market change) - 1`.
-- Only flag clients with meaningful size (e.g. 4-week average ≥ $5M a week), or tiny accounts will flood the list.
+- Only flag clients with meaningful size (4-week average ≥ $250K a week), or tiny accounts will flood the list.
