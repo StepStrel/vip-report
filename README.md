@@ -20,6 +20,10 @@ reactivation shortlist, new-client activation, and data quality. Built in SQL on
 - `market_daily`: daily USDT volume for BTC, ETH, SOL, BNB, XRP (Binance `/api/v3/klines`, quote volume), 1 Jun to 29 Nov 2026.
 - `clients` + `daily_volume`: 300 synthetic VIP clients (fixed seed). Daily volume follows the real market, with heavy-tailed client sizes and planted scenarios (dormant clients, product shift, a real decliner, data errors, slow activators).
 
+## Notes on the data
+- **Scale:** synthetic VIP volume is set to 3% of the 5-coin market volume (`VIP_SHARE_OF_MARKET` in `data/config.py`).
+- **The August spike is real.** Week of 17 Aug is +235% vs the week before. Market data has all 182 days for every coin (no gaps). It's a rally: BTC went from ~$63K to ~$78K on 19–21 Aug and ETH rose 17.5% on 19 Aug alone, and volume surged with it. The week before (10–16 Aug) was quiet, with a very low weekend.
+
 ## Run it
 ```sh
 pip install -r requirements.txt
