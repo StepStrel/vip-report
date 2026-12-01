@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from config import PERIOD_START, PERIOD_END, SEED
+from config import PERIOD_START, PERIOD_END, SEED, VIP_SHARE_OF_MARKET
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "out"
@@ -33,7 +33,7 @@ MIX = {  # average product mix by client type
 }
 ACTIVE_P = {"individual_trader": 0.93, "fund": 0.97, "market_maker": 0.99, "broker": 0.98}
 WEEKEND = {"individual_trader": 0.85, "fund": 0.4, "market_maker": 0.9, "broker": 0.4}
-TICKET = {"individual_trader": 25_000, "fund": 120_000, "market_maker": 15_000, "broker": 60_000}
+TICKET = {"individual_trader": 2_000, "fund": 10_000, "market_maker": 1_000, "broker": 5_000}  # avg USD per trade
 # vip tier cut-offs by size percentile (skewed low: most clients tier 1-3)
 TIER_SHARE = [0.30, 0.22, 0.16, 0.10, 0.08, 0.06, 0.04, 0.025, 0.015]
 
@@ -41,10 +41,9 @@ days = pd.date_range(PERIOD_START, PERIOD_END, freq="D")
 last_week = days[-7:]
 
 
-def market_factor():
+def market_daily_total():
     m = pd.read_csv(OUT / "market_daily.csv", parse_dates=["trade_date"])
-    daily = m.groupby("trade_date")["quote_volume_usd"].sum().reindex(days)
-    return (daily / daily.mean()).to_numpy()
+    return m.groupby("trade_date")["quote_volume_usd"].sum().reindex(days)
 
 
 def make_clients():
@@ -75,7 +74,8 @@ def make_clients():
 
 
 def main():
-    mkt = market_factor()
+    mkt_total = market_daily_total()
+    mkt = (mkt_total / mkt_total.mean()).to_numpy()
     c = make_clients()
     n_days = len(days)
     weekend = days.dayofweek >= 5
@@ -150,10 +150,14 @@ def main():
                 v = vol_day * share
                 if v < 1_000:
                     continue
-                rows.append([r.client_id, days[d].date(), p, round(v, 2),
-                             max(1, int(v / TICKET[r.client_type]))])
+                rows.append([r.client_id, days[d].date(), p, v, TICKET[r.client_type]])
 
-    dv = pd.DataFrame(rows, columns=["client_id", "trade_date", "product", "volume_usd", "trade_count"])
+    dv = pd.DataFrame(rows, columns=["client_id", "trade_date", "product", "volume_usd", "ticket"])
+    # Rescale so total VIP volume = VIP_SHARE_OF_MARKET of the real market volume.
+    # One factor for everyone, so every relative pattern (and planted scenario) is unchanged.
+    dv["volume_usd"] *= VIP_SHARE_OF_MARKET * mkt_total.sum() / dv["volume_usd"].sum()
+    dv["volume_usd"] = dv["volume_usd"].round(2)
+    dv["trade_count"] = (dv["volume_usd"] / dv.pop("ticket")).astype(int).clip(lower=1)
 
     # --- Scenario 4: data errors ---
     err_id = c.at[data_err, "client_id"]
